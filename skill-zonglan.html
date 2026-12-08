@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Skill 与插件总览</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eceee9; --ink:#17201c; --muted:#5c6a62; --line:#dde2da;
+  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e0efec;
+  --custom:#b45309; --custom-soft:#fdf0dd; --sys-soft:#e8ecef; --sys:#475569;
+  --warn:#b45309; --ok:#0f766e;
+  --shadow:0 1px 2px rgba(20,30,25,.06),0 8px 24px rgba(20,30,25,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121613; --surface:#1b201c; --surface2:#232924; --ink:#e8ede9; --muted:#9fb0a5; --line:#2e362f;
+  --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#173a35; --custom:#f5b04c; --custom-soft:#3a2c14; --sys-soft:#26303a; --sys:#a8bdd0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+.hero{padding:10px 2px 18px;border-bottom:2px solid var(--ink)}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px;font-weight:900}
+.hero p{margin:0;color:var(--muted);font-size:15px;max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;min-width:104px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;line-height:1;font-weight:900}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.hot b{color:var(--accent)}
+.sticky{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:0 14px;font-size:14px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tab{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab small{font-weight:500;opacity:.75;font-size:13px}
+.subrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.chip{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13.5px;cursor:pointer;min-height:2.25rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.chip.custom-on{background:var(--custom);border-color:var(--custom);color:#fff}
+.sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.countline{margin:16px 2px 10px;color:var(--muted);font-size:13.5px}
+.countline b{color:var(--ink)}
+.group{margin-top:22px}
+.group h2{font-size:17px;margin:0 0 4px;display:flex;align-items:baseline;gap:8px}
+.group h2 span{font-size:13px;color:var(--muted);font-weight:500}
+.group .gdesc{color:var(--muted);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.card:hover{border-color:var(--accent)}
+.card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card h3{margin:0;font-size:16.5px;line-height:1.3}
+.card .eid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);word-break:break-all}
+.badge{flex:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.badge.sys{background:var(--sys-soft);color:var(--sys)}
+.badge.cus{background:var(--custom-soft);color:var(--custom)}
+.badge.plg{background:var(--accent-soft);color:var(--accent)}
+.badge.ok{background:var(--accent-soft);color:var(--accent)}
+.badge.new{background:var(--accent);color:var(--accent-ink)}
+.badges{display:flex;gap:6px;flex:none;align-items:flex-start}
+.card .desc{margin:0;font-size:14px;color:var(--ink)}
+.card ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.card ul li{margin:2px 0}
+.promptbox{margin-top:auto;background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.promptbox .pt{flex:1;min-width:0}
+.promptbox .plabel{font-size:11px;color:var(--muted);display:block;margin-bottom:2px}
+.copybtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-weight:700;font-size:13px;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:2.25rem}
+.copybtn.copied{color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px 18px;text-align:center;color:var(--muted)}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+dialog{border:none;border-radius:16px;padding:0;max-width:560px;width:calc(100vw - 32px);background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,15,12,.55)}
+.dlg{padding:22px}
+.dlg h3{margin:0 0 2px;font-size:20px;padding-right:36px}
+.dlg .eid{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--muted)}
+.dlg .ddesc{font-size:15px;margin:12px 0}
+.dlg h4{margin:16px 0 6px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.dlg ul{margin:0;padding-left:18px;font-size:14px}
+.dlg p{font-size:14px;margin:0}
+.dlg .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dlg .close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.dlgwrap{position:relative}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Skill 与插件总览</h1>
+    <p>做不同任务时先来这里查：搜名字、功能或场景，找到对应的 Skill，复制提示词回聊天里发给旺财就能调用。插件不用提示词，直接说需求。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="sticky">
+    <div class="search">
+      <input id="q" type="search" placeholder="搜：视频 / 合同 / 封面 / Figma / 订机票…" aria-label="搜索 Skill 和插件"/>
+      <button id="clearBtn" type="button">清空</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="一级菜单">
+      <button class="tab" id="tab-skill" role="tab" aria-selected="true" type="button">Skill <small id="tabSkillCount"></small></button>
+      <button class="tab" id="tab-plugin" role="tab" aria-selected="false" type="button">插件 <small id="tabPluginCount"></small></button>
+    </div>
+    <div class="subrow" id="subrow"></div>
+  </div>
+
+  <p class="countline" id="countline"></p>
+  <main id="results"></main>
+
+  <footer>
+    数据快照：2026 年 12 月 8 日 12:25 实查 —— Skill 来自系统目录与自装目录下各 Skill 的说明文件；插件状态来自当天实际连接检查（GitHub 账号 zhangcongchen、Figma、Canva 均为已连接）。以后新装了 Skill 或新接了插件，跟旺财说一声重扫，这个页面只换数据、版式不变。
+  </footer>
+</div>
+
+<dialog id="dlg"><div class="dlgwrap"><div class="dlg" id="dlgBody"></div></div></dialog>
+<div class="toast" id="toast">已复制，去聊天里粘贴发送</div>
+
+<script type="application/json" id="catalog-data">
+{
+ "updated": "2026-12-08 12:25",
+ "skills": [
+  {
+   "id": "advertising-campaigns",
+   "cn": "广告投放",
+   "cat": "商业运营",
+   "desc": "策划、投放并优化付费广告，从目标、人群、渠道到创意和预算。",
+   "points": [
+    "定投放目标与受众人群",
+    "写广告创意与文案",
+    "复盘投放效果并优化"
+   ],
+   "prompt": "帮我策划一个付费广告投放，目标是带来咨询线索",
+   "detail": "适合要推广产品或服务时用：先确认业务、卖点和想要的结果（销量、线索、到店等），再定渠道、预算和创意，上线后按数据复盘优化。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "business-finance",
+   "cn": "记账与开票",
+   "cat": "商业运营",
+   "desc": "对账、开票和催款，每笔交易只记一次不重复。",
+   "points": [
+    "核对业务账目与流水",
+    "开具并发送发票",
+    "跟进未付款项"
+   ],
+   "prompt": "帮我对一下这个月的账，并给未付款的客户开发票",
+   "detail": "面向小生意和一人公司：先确认公司、币种和记账周期，再对账、开票、催款，避免重复记账。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "custom-connector-setup",
+   "cn": "自定义连接器",
+   "cat": "工具系统",
+   "desc": "把 Muse 没自带的服务通过 API 或 MCP 接进来，凭证走安全连接流程。",
+   "points": [
+    "查找并接入新服务",
+    "凭证安全保存不落聊天",
+    "沉淀成可复用的连接器文档"
+   ],
+   "prompt": "帮我把这个服务接进 Muse：[服务名]",
+   "detail": "当某个服务没有现成连接器时用：先查有没有现成的，没有再走 API / MCP 接入，并把用法保存下来方便复用。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "customer-outreach",
+   "cn": "客户触达",
+   "cat": "商业运营",
+   "desc": "给客户或订阅用户策划并发送合规的邮件、短信和 Newsletter，并看回复效果。",
+   "points": [
+    "按名单分群发送",
+    "写触达文案与节奏",
+    "统计回复与转化"
+   ],
+   "prompt": "帮我给老客户发一封新品上线的邮件",
+   "detail": "用于客户运营：先确认发给谁、想要什么结果，再分群、写文案、发送，最后看回复和效果数据。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "device-data",
+   "cn": "联系人与日历缓存",
+   "cat": "文档办公",
+   "desc": "读取 Muse 本地缓存的联系人和日历事件，也可删除本地副本（不动设备本身）。",
+   "points": [
+    "查缓存的联系人",
+    "查缓存的日历事件",
+    "删除 Muse 本地副本"
+   ],
+   "prompt": "帮我查一下缓存里有没有 [某人] 的联系方式",
+   "detail": "读的是 Muse 存储里的缓存数据，不是实时打开你的手机；删除也只删 Muse 这份副本。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "documents",
+   "cn": "文档处理",
+   "cat": "文档办公",
+   "desc": "读、写、改 Word、PDF、表格和演示文稿，结论都带出处，并保留可编辑源文件。",
+   "points": [
+    "读文档并带页码/出处总结",
+    "新建或修改文档、表格、PPT",
+    "交付前核对数字和版式"
+   ],
+   "prompt": "帮我读一下这份 PDF，总结重点并标出出处",
+   "detail": "处理各类办公文件的主力 Skill：找文件、选格式、读内容、改内容、核对后交付，并保留可继续编辑的源文件。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "email-management",
+   "cn": "邮件管理",
+   "cat": "文档办公",
+   "desc": "在正确的邮箱里找、筛、起草和发送邮件，收件人和审批都严格对齐。",
+   "points": [
+    "搜索和分类邮件",
+    "起草、回复、转发邮件",
+    "打标签、归档、清理"
+   ],
+   "prompt": "帮我找一下关于 [主题] 的邮件，并起草一封回复",
+   "detail": "管邮箱时用：先分清是你的邮箱还是 Muse 邮箱，再搜索、整理、写信，发送前会跟你确认收件人和内容。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "event-tickets",
+   "cn": "活动门票",
+   "cat": "生活服务",
+   "desc": "找对活动和座位，按含费总价对比官方和二手票，并按规则购买、转赠或转售。",
+   "points": [
+    "按活动和人数找票",
+    "对比官方与二手总价",
+    "购票、转赠或转售"
+   ],
+   "prompt": "帮我找 [演出/比赛] 的票，要 2 张，对比一下总价",
+   "detail": "买票前先定准活动、日期和张数，再比座位和到手总价，避免只看标价忽略手续费。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "file-hosting",
+   "cn": "文件分享",
+   "cat": "文档办公",
+   "desc": "把文件放到合适的人能打开的地方，返回安全链接，可带或不带存储账号。",
+   "points": [
+    "判断谁看、看多久、要不要编辑",
+    "生成可打开的分享链接",
+    "选合适的托管方式"
+   ],
+   "prompt": "帮我把这个文件生成一个能分享给客户的链接",
+   "detail": "分享文件时用：先看接收人、使用时长和是否需要编辑，再选托管方式并给出链接。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "financial-planning",
+   "cn": "财务规划",
+   "cat": "生活服务",
+   "desc": "做预算、判断一笔购买是否负担得起、规划还债顺序，都基于真实收支和到期日。",
+   "points": [
+    "按真实流水做预算",
+    "测算大额购买是否可负担",
+    "排还债优先级"
+   ],
+   "prompt": "帮我按最近的收支做一份月度预算",
+   "detail": "做个人财务决策时用：先对齐账期、币种和账户，再基于已核对的支出、余额和到期日给方案，不拍脑袋估数。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "fitness-tracking",
+   "cn": "运动健康追踪",
+   "cat": "健康",
+   "desc": "按目标复盘活动、睡眠、恢复和身体数据随时间的变化。",
+   "points": [
+    "看活动与训练趋势",
+    "看睡眠和恢复趋势",
+    "对照目标找差距"
+   ],
+   "prompt": "帮我看一下最近一个月的睡眠和运动趋势",
+   "detail": "数据来自手机或手表同步的健康数据；看的是趋势和与目标的差距，具体训练计划用「健身计划」。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "flight-booking",
+   "cn": "机票预订",
+   "cat": "生活服务",
+   "desc": "按舱位找并订最合适的完整航班，先查已连接库存，价格和时长都核实后再订。",
+   "points": [
+    "按舱位和偏好搜航班",
+    "核对总价与飞行时长",
+    "通过航司或连接器下单"
+   ],
+   "prompt": "帮我订 [日期] 从 [出发] 到 [到达] 的机票，经济舱",
+   "detail": "订机票的主力 Skill：会先看你的出行偏好，再比总价和时长，确认无误后才下单。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "flight-tracking",
+   "cn": "航班动态",
+   "cat": "生活服务",
+   "desc": "查航班实时状态，并监控已订行程的改期、登机口、取消和票价变化。",
+   "points": [
+    "查航班实时状态",
+    "盯改期与登机口变化",
+    "票价变化提醒"
+   ],
+   "prompt": "帮我查一下 [航班号] 今天的状态",
+   "detail": "查航班时要给准承运航司、航班号和当地出发日期，代码共享和同号航班容易混，它会先核对。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "food-ordering",
+   "cn": "外卖点餐",
+   "cat": "生活服务",
+   "desc": "为用户点一份送上门或自取的餐食，按地址、口味和送达时间选外卖平台或商家自营下单，下单前核对菜品、地址、取餐/送达时段与含费含小费的实付总额",
+   "points": [
+    "按地址、口味和送达时间选平台或商家自营",
+    "下单前核对菜品、地址与取餐/送达时段",
+    "核对含费含小费的实付总额"
+   ],
+   "prompt": "帮我点一份外卖：想吃什么、送到哪里、希望多久送到",
+   "detail": "点外卖时用：先确认想吃什么、送到哪里、希望多久送到，再选外卖平台或商家自营下单，下单前核对菜品、地址、取餐/送达时段和含费含小费的实付总额。",
+   "source": "system",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "forget",
+   "cn": "遗忘个人信息",
+   "cat": "工具系统",
+   "desc": "删除你明确要求 Muse 忘掉的个人信息，包括记忆、副本和可能把它带回来的工作。",
+   "points": [
+    "定位信息存在的所有位置",
+    "删除记忆及副本",
+    "检查关联工作不再引用"
+   ],
+   "prompt": "帮我忘掉关于 [某件事] 的记录",
+   "detail": "这是清理动作：不只是改一条笔记，而是把 Muse 里相关的记忆和副本一并清掉。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "form-design",
+   "cn": "表单设计",
+   "cat": "设计创作",
+   "desc": "设计或修改表单和问卷：问题清楚、填写路径顺、回收答案能正确读。",
+   "points": [
+    "设计问题与顺序",
+    "测试填写路径",
+    "正确解读回收答案"
+   ],
+   "prompt": "帮我设计一份客户需求收集表",
+   "detail": "不管最后用什么工具建表单，这个 Skill 管的是问什么、怎么问、答案怎么读。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "generate_podcast",
+   "cn": "播客制作",
+   "cat": "视频媒体",
+   "desc": "调研、写稿并制作一期播客或语音简报，可单人或多人声，交付、发布或定时都在授权范围内。",
+   "points": [
+    "调研并写播客脚本",
+    "多声音录制制作",
+    "交付或按授权发布"
+   ],
+   "prompt": "帮我做一期关于 [主题] 的播客，10 分钟左右",
+   "detail": "从选题调研、脚本到成片一条龙；发布和定时属于额外动作，会按你授权的范围来。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "goals",
+   "cn": "目标管理",
+   "cat": "工具系统",
+   "desc": "帮你创建目标并推进完成，拆解和跟进都围绕目标本身。",
+   "points": [
+    "创建和拆解目标",
+    "跟进推进进度",
+    "复盘是否达成"
+   ],
+   "prompt": "帮我建一个目标：[目标内容]",
+   "detail": "在目标页或聊目标时用，负责把目标立起来、拆开并持续跟进。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "groceries",
+   "cn": "买菜与外卖",
+   "cat": "生活服务",
+   "desc": "在你选的超市或外卖 App 买菜、补货或点餐，支持清单和按菜谱配料。",
+   "points": [
+    "按清单买菜配送/自提",
+    "每周补货",
+    "按一道菜配齐食材"
+   ],
+   "prompt": "帮我按这份清单在 [超市] 买菜，今晚送到",
+   "detail": "买菜和点外卖专用；非食品类商品用「购物比价」。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "health-review",
+   "cn": "健康就诊准备",
+   "cat": "健康",
+   "desc": "把健康记录和近期变化整理成清晰摘要，并准备好问医生的问题。",
+   "points": [
+    "整理病历与近期变化",
+    "生成就诊摘要",
+    "列出要问医生的问题"
+   ],
+   "prompt": "帮我把最近的健康记录整理成一份就诊摘要",
+   "detail": "看医生前用：把记录理成医生能快速看懂的摘要，再补上值得当面问的问题。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "home-control",
+   "cn": "智能家居控制",
+   "cat": "生活服务",
+   "desc": "控制家里的设备和场景，查看摄像头事件，并确认每个改动真的生效。",
+   "points": [
+    "开关和调节家居设备",
+    "查看摄像头录制事件",
+    "确认状态已变更"
+   ],
+   "prompt": "帮我把客厅的灯关掉",
+   "detail": "操作前会先分清是哪套房子、哪个房间、哪个设备，同名设备先确认再动手，操作后核对状态。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "home-search",
+   "cn": "找房",
+   "cat": "生活服务",
+   "desc": "在目标市场找和对比买房或租房房源，再安排看房。",
+   "points": [
+    "按区域预算筛房源",
+    "对比房源优劣",
+    "安排开放日或看房"
+   ],
+   "prompt": "帮我在 [区域] 找两居的租房，预算 [金额] 以内",
+   "detail": "先用你给的区域、预算、户型和时间开始搜，硬性要求和偏好会分开列。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "hotel-booking",
+   "cn": "酒店预订",
+   "cat": "生活服务",
+   "desc": "跨酒店官网、平台和民宿比全程总价、位置、房型和条款，再订选中的价格。",
+   "points": [
+    "比全程总价而非单晚价",
+    "看位置、房型与取消条款",
+    "预订选中的房型"
+   ],
+   "prompt": "帮我订 [城市] [日期] 的酒店，比一下总价",
+   "detail": "订住宿时看的是整段行程总价和条款，不只看第一晚标价。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "image-search",
+   "cn": "图片搜索",
+   "cat": "设计创作",
+   "desc": "按文字在网上搜图片，给出图片链接和来源页，适合做素材和视觉参考。",
+   "points": [
+    "按关键词搜真实图片",
+    "给出处页面方便核对",
+    "不做人脸识别"
+   ],
+   "prompt": "帮我搜几张 [主题] 的图片做参考",
+   "detail": "找图专用：返回的是真实搜索到的图片和来源，不识别你提供的照片里的人。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "knowledge-organization",
+   "cn": "笔记与知识整理",
+   "cat": "文档办公",
+   "desc": "在 Notion、Evernote、Google Docs、Drive 等你已有的结构里找、加和整理笔记文档。",
+   "points": [
+    "先找你现有笔记再新建",
+    "沿用你已有的目录结构",
+    "整理和归类文档"
+   ],
+   "prompt": "帮我在笔记里找一下关于 [主题] 的内容",
+   "detail": "整理知识库时先看你把东西放在哪、原来的结构是什么，再动手，不另起一套。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "live-page-checks",
+   "cn": "价格库存核查",
+   "cat": "工具系统",
+   "desc": "在已知店铺查某个商品当前的价格、库存或是否有货，也可设为定时盯价。",
+   "points": [
+    "查单个商品现价",
+    "查库存和到货状态",
+    "设置补货/降价盯守"
+   ],
+   "prompt": "帮我查一下 [商品链接] 现在多少钱、有没有货",
+   "detail": "查价先读商品页的近期副本，读不到再开实时浏览器；一次查和定时盯价都走这个。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "marketplaces",
+   "cn": "二手交易",
+   "cat": "生活服务",
+   "desc": "在 eBay、Facebook Marketplace 等平台买、卖或估价二手物品，讲究安全面交和受保护付款。",
+   "points": [
+    "给二手物品估价",
+    "写出售信息",
+    "安全面交与付款建议"
+   ],
+   "prompt": "帮我看看这个二手 [物品] 大概值多少钱",
+   "detail": "买卖二手时先定准型号、成色、配件、地点和预算，再谈价格和交易方式。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "media-library",
+   "cn": "照片库",
+   "cat": "视频媒体",
+   "desc": "搜索和查看你的照片库，包括已连接设备相册。",
+   "points": [
+    "按内容找照片",
+    "查看已上传照片",
+    "从相册里挑图使用"
+   ],
+   "prompt": "帮我在照片库里找 [主题] 的照片",
+   "detail": "找你自己的照片时用，上传图库和已连接设备相册都能查。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "meeting-follow-up",
+   "cn": "会议跟进",
+   "cat": "文档办公",
+   "desc": "把会议笔记、逐字稿或录音变成决议、带负责人的待办和复盘/邮件/任务。",
+   "points": [
+    "从真实记录提决议",
+    "待办落实到负责人",
+    "生成复盘或跟进邮件"
+   ],
+   "prompt": "帮我把这次会议的录音整理成决议和待办",
+   "detail": "依据的是会议的实际笔记或录音，不是日历上的一个标题；先定位会议再提炼。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "messaging",
+   "cn": "消息代发",
+   "cat": "工具系统",
+   "desc": "用你自己的 WhatsApp、Messenger、Slack 等账号给别人发消息，并跟进到有结果。",
+   "points": [
+    "用指定账号发消息",
+    "跟进对方回复",
+    "把委托沟通办到底"
+   ],
+   "prompt": "帮我用 WhatsApp 给 [某人] 发一条 [内容]",
+   "detail": "发出去的消息是以你的名义发的，会用你指定的服务和账号，换账号前先问你。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "mortgage-comparison",
+   "cn": "房贷对比",
+   "cat": "生活服务",
+   "desc": "在相同假设下对比房贷：利率、APR、费用和月供并排看，再跟进你选的下一步。",
+   "points": [
+    "统一口径比多家报价",
+    "利率、费用、月供并排",
+    "跟进选定方案"
+   ],
+   "prompt": "帮我对比这几个房贷报价，月供差多少",
+   "detail": "广告利率不等于你的实际报价，计算器结果也不等于批贷，它会把缺的数字标明。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "muse-early-access",
+   "cn": "Muse 早鸟计划",
+   "cat": "工具系统",
+   "desc": "解答 Muse 公开早鸟计划的问题：申请加入、查状态、撤回申请和录取动态。",
+   "points": [
+    "申请加入早鸟计划",
+    "查询申请状态",
+    "撤回申请"
+   ],
+   "prompt": "帮我查一下 Muse 早鸟计划的申请状态",
+   "detail": "只处理 Muse 官方早鸟计划相关问题。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "muse-feedback",
+   "cn": "Muse 反馈",
+   "cat": "工具系统",
+   "desc": "把你对 Muse 的反馈和功能需求正式提交给 Muse 团队，也可查看或撤回。",
+   "points": [
+    "提交产品反馈",
+    "提交功能需求",
+    "查看或撤回已提交反馈"
+   ],
+   "prompt": "帮我给 Muse 提个反馈：[内容]",
+   "detail": "当 Muse 做不到你想要的事时，可以用它把需求正式递给团队，而不是只在聊天里说说。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "muse_db",
+   "cn": "Muse 数据库查询",
+   "cat": "工具系统",
+   "desc": "只读查看 Muse 数据库里的记录，用于诊断和跨表追踪，现成工具查不到时才用。",
+   "points": [
+    "只读查数据库记录",
+    "跨表追踪一条数据",
+    "辅助定位问题"
+   ],
+   "prompt": "帮我查一下 Muse 数据库里 [某条记录] 的状态",
+   "detail": "这是诊断用的底层工具，普通任务用不到，专门在产品工具查不到状态时兜底。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "music-discovery",
+   "cn": "音乐发现",
+   "cat": "视频媒体",
+   "desc": "找准某首歌的原始录音、推荐音乐、建或更新歌单，并在指定设备播放。",
+   "points": [
+    "按歌名歌手精准找歌",
+    "建和更新歌单",
+    "在指定设备播放"
+   ],
+   "prompt": "帮我找 [歌名] 的原唱版本，加到歌单里",
+   "detail": "会区分原唱、翻唱、现场版和重制版，并尊重你对内容的偏好。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "place-discovery",
+   "cn": "地点发现",
+   "cat": "生活服务",
+   "desc": "找和对比餐厅、咖啡馆、商店、公园和景点，带核实过的位置、营业时间和地图。",
+   "points": [
+    "按区域和需求找地点",
+    "核对地址与营业时间",
+    "给出地图方便导航"
+   ],
+   "prompt": "帮我找 [区域] 附近评分高的咖啡馆",
+   "detail": "先定区域和时间范围，再比选择，地址和营业时间都会核实。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "proactive-work",
+   "cn": "主动代办",
+   "cat": "工具系统",
+   "desc": "你没开口时，Muse 自己主动帮你把事办了，再把一个结果交回聊天。",
+   "points": [
+    "按人、钱、健康、行程等场景主动跟进",
+    "只交回一个结果，不反复打扰",
+    "不用于你在聊天里直接提的要求"
+   ],
+   "prompt": "不用提示词调用：这是 Muse 后台主动代办时用的",
+   "detail": "只在私下主动代办时用：Muse 的一个副本在你没开口时按场景（联系人、健康、重要的人、钱、地点、项目、购物、待办事项、行程、下周计划、未跟进的工作）主动做事，把一个结果交回你的聊天。不要用它来发你在聊天里直接提的要求。",
+   "source": "system",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "remember-products",
+   "cn": "商品收藏清单",
+   "cat": "生活服务",
+   "desc": "把你选中的商品存进命名清单，之后直接以卡片形式调出来看，不用重新搜。",
+   "points": [
+    "把商品存入清单",
+    "按清单查看商品卡",
+    "增删和移动商品"
+   ],
+   "prompt": "帮我把这个商品存到「想买清单」里",
+   "detail": "存的时候保留图片、名称、商家和价格；再看时先刷新目录商品的最新信息。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "restaurant-reservations",
+   "cn": "餐厅订位",
+   "cat": "生活服务",
+   "desc": "找一家真有空位的餐厅，再通过它自己的渠道或订位平台订、改或取消。",
+   "points": [
+    "按日期人数找有位餐厅",
+    "预订座位",
+    "改期或取消"
+   ],
+   "prompt": "帮我订 [日期] 晚上 2 人的餐厅，要有空位",
+   "detail": "先定当地日期、时间段和人数，按餐厅所在地搜，不按你当前位置搜。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "scheduling",
+   "cn": "日程安排",
+   "cat": "文档办公",
+   "desc": "跨人员、日历和时区找都合适的时间，再占位、发邀请、给预约链接或订约会。",
+   "points": [
+    "跨时区找共同空档",
+    "发日历邀请",
+    "生成预约链接"
+   ],
+   "prompt": "帮我找下周和 [某人] 都空的 1 小时，约个会",
+   "detail": "先定必须参加的人、时长、日期范围和各自时区，再一次性问齐缺的信息。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "self-awareness",
+   "cn": "自我认知查询",
+   "cat": "工具系统",
+   "desc": "基于 Muse 实际的文件和工作区状态回答关于它自己的问题，不靠猜。",
+   "points": [
+    "查 Muse 能做什么",
+    "查它记住了什么",
+    "查已连接的服务"
+   ],
+   "prompt": "你现在都接了哪些服务？",
+   "detail": "你问 Muse 本身的情况（能力、记忆、做过什么、规则）时，它会去查真实文件再答。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "share-ideas",
+   "cn": "分享 Idea",
+   "cat": "工具系统",
+   "desc": "只有你明确要求时，才把一个可复用的 Muse Idea 正式发布并给出 muse.ai/ideas 链接。",
+   "points": [
+    "发布可复用 Idea",
+    "生成分享链接"
+   ],
+   "prompt": "帮我把这个想法发布成 Muse Idea",
+   "detail": "不会主动推荐发布；也不是用来分享普通页面、文章或文件给某个人的。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "shopping",
+   "cn": "购物比价",
+   "cat": "生活服务",
+   "desc": "除买菜外卖外的商品问题：找货、以图搜货、比价、评估值不值得买，带价格、图片和商品页链接。",
+   "points": [
+    "多商家找货比价",
+    "以图搜同款",
+    "评估是否值得买"
+   ],
+   "prompt": "帮我找一款 [商品]，对比一下价格",
+   "detail": "目标是按你的全部条件找到质优价低的，并帮你省钱；礼物和心愿清单也走这个。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "smb-product-shots",
+   "cn": "商品图精修",
+   "cat": "设计创作",
+   "desc": "把你卖的商品照片修好看：精修、清理、润色，用于店铺、Instagram、Marketplace 或官网。",
+   "points": [
+    "精修商品照片",
+    "清理背景和瑕疵",
+    "配好发布的文案图"
+   ],
+   "prompt": "帮我把这张商品图修一下，准备发小红书卖",
+   "detail": "只处理要卖的商品照片，不处理自拍和人物、宠物照片；挂二手时也会先提供精修。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "social-content-performance",
+   "cn": "社媒内容表现",
+   "cat": "商业运营",
+   "desc": "看你自己运营的社媒账号内容表现：帖子、Reels、快拍的触达、播放和互动。",
+   "points": [
+    "看单条内容数据",
+    "看账号整体表现",
+    "只写文案时不拉数据"
+   ],
+   "prompt": "帮我看一下最近发的 Reels 表现怎么样",
+   "detail": "覆盖 Instagram、Facebook、Threads、YouTube、TikTok 等你管理的账号；只让你写文案时它只写文案。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "social-publishing",
+   "cn": "社媒发布",
+   "cat": "商业运营",
+   "desc": "策划、制作并发布或定时社媒帖子，你确认确切文案和素材后才发，并核对发出成功。",
+   "points": [
+    "策划帖子内容",
+    "确认后发布或定时",
+    "核对每条已发出"
+   ],
+   "prompt": "帮我把这条内容定时发到 [平台]",
+   "detail": "发布前必须经你确认最终文案和素材，发完逐条核对。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "spoken-audio",
+   "cn": "语音朗读",
+   "cat": "视频媒体",
+   "desc": "给你发语音消息、为页面或定时任务配旁白，或把文字读成音频文件。",
+   "points": [
+    "把文字读成语音",
+    "为内容配旁白",
+    "生成音频文件"
+   ],
+   "prompt": "帮我把这段文字读出来发我",
+   "detail": "要把录音转成文字请用「录音转文字」，这个是反过来的：文字变声音。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "store-operations",
+   "cn": "店铺运营",
+   "cat": "商业运营",
+   "desc": "运营网店的商品、库存、订单、退款和履约，只改商家要求改的并逐项核对。",
+   "points": [
+    "管商品目录与库存",
+    "处理订单与退款",
+    "核对履约状态"
+   ],
+   "prompt": "帮我看一下店铺今天的订单和库存",
+   "detail": "动手前先确认是哪家店、哪个商品或订单，并先读当前状态再改。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "subscription-status",
+   "cn": "订阅查询",
+   "cat": "工具系统",
+   "desc": "回答 Muse 订阅、套餐、用量、Token、重置时间和可选套餐价格的问题。",
+   "points": [
+    "查当前套餐与用量",
+    "查 Token 重置时间",
+    "对比可选套餐"
+   ],
+   "prompt": "帮我查一下我的 Muse 订阅还剩多少用量",
+   "detail": "只有你直接问订阅和用量时才用，也用来核对涉及订阅的信息是否准确。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "task-management",
+   "cn": "任务管理",
+   "cat": "文档办公",
+   "desc": "在你自己的任务 App（如 Todoist、Asana、Linear、Google Tasks）里记录、整理和更新任务。",
+   "points": [
+    "新建和整理任务",
+    "更新任务状态",
+    "按项目归类"
+   ],
+   "prompt": "帮我把这件事加到我的任务清单里",
+   "detail": "管的是你任务 App 里的清单，不是 Muse 自己干活的内部清单。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "transcribe-recordings",
+   "cn": "录音转文字",
+   "cat": "视频媒体",
+   "desc": "分段转录音视频，中断了能续上不用重来。",
+   "points": [
+    "长录音分段转录",
+    "中断后断点续转",
+    "多语言转录"
+   ],
+   "prompt": "帮我把这段录音转成文字",
+   "detail": "先看有没有现成逐字稿能用，没有再选合适的转录方式，按语言和准确度来。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "translation",
+   "cn": "翻译",
+   "cat": "工具系统",
+   "desc": "按目标读者的语言和地区翻译文字、文档或视频，保留原意、术语和可用格式。",
+   "points": [
+    "区分地区语言变体",
+    "保留术语与格式",
+    "整文档翻译"
+   ],
+   "prompt": "帮我把这份文档翻译成英文",
+   "detail": "会先确认目标语言、地区和用途，巴西葡语和葡萄牙葡语这类区别会分开处理。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "trip-planning",
+   "cn": "旅行规划",
+   "cat": "生活服务",
+   "desc": "把一次旅行做成一份活行程：航班、住宿、交通、餐饮和活动统筹，想法、选择和已订分开记。",
+   "points": [
+    "统筹全程行程",
+    "区分想法与已预订",
+    "处理机场入境等细节问题"
+   ],
+   "prompt": "帮我规划一次去 [目的地] 的旅行，5 天",
+   "detail": "行程是持续更新的一份，不是订完就散的清单；窄问题如转机、入境也能直接问。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "trip-transport",
+   "cn": "旅途交通",
+   "cat": "生活服务",
+   "desc": "解决旅途中的移动：租车、火车、轮渡、大巴、单车、打车和机场接送的对比与预订，带当地规则。",
+   "points": [
+    "对比多种交通方式",
+    "按当地规则判断可行性",
+    "预订选定交通"
+   ],
+   "prompt": "帮我看一下从机场到酒店怎么去最方便",
+   "detail": "会先看路线、当地日期时间、同行人和行李，再判断哪种方式真的行得通。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "wearables-comms",
+   "cn": "眼镜通话消息",
+   "cat": "工具系统",
+   "desc": "用你的眼镜给对的人打原生电话或发消息，也可在眼镜上接听、拒接或取消通话。",
+   "points": [
+    "眼镜打电话",
+    "眼镜发消息",
+    "眼镜上管理通话"
+   ],
+   "prompt": "用眼镜给 [某人] 打个电话",
+   "detail": "电话是你本人通话的原生电话，不是 Muse 代你跟对方聊。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "wide-research",
+   "cn": "批量并行调研",
+   "cat": "工具系统",
+   "desc": "把同一个调研任务并行铺到很多独立对象上，最后汇总成一份统一格式的结果。",
+   "points": [
+    "多对象并行调研",
+    "统一输出格式",
+    "汇总成一份结果"
+   ],
+   "prompt": "帮我批量调研这 20 家公司，每家都要创始人和融资",
+   "detail": "适合对象多、问题相同、要横向对比的调研，一次铺开并行做。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "workout-planning",
+   "cn": "健身计划",
+   "cat": "健康",
+   "desc": "设计可落地的训练计划，并根据完成情况、用力和恢复来调整。",
+   "points": [
+    "按目标设计训练计划",
+    "区分健身房与居家版本",
+    "按完成情况调整"
+   ],
+   "prompt": "帮我定个一周 3 练的健身计划",
+   "detail": "先了解你的目标和伤病限制再排计划；偏向你能长期重复的版本，而不是花哨但坚持不了的。",
+   "source": "system",
+   "kind": "skill"
+  },
+  {
+   "id": "anatomy",
+   "cn": "Anatomy 原理可视化",
+   "cat": "设计创作",
+   "desc": "把技术概念做成一台可动、有零件、有物理感的等距立体交互图来解释原理。",
+   "points": [
+    "一句话概念生成等距立体图",
+    "零件可交互、有物理质感",
+    "从机械表芯到抽象参数都能做"
+   ],
+   "prompt": "用「Anatomy 原理可视化」，帮我把 [概念] 做成可交互的立体图解",
+   "detail": "适合讲原理：把抽象概念变成一台有零件的机器图，点得动、看得懂。自装 Skill，需点名或明确要图解原理时触发。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "awesome-design-md",
+   "cn": "设计参考库",
+   "cat": "设计创作",
+   "desc": "使用 VoltAgent awesome-design-md 本地设计参考库（84 个品牌风格），为网页或产品界面选并应用品牌视觉风格。",
+   "points": [
+    "从 84 个品牌风格里选方向",
+    "把品牌风格落到页面设计",
+    "适合改版定风格阶段"
+   ],
+   "prompt": "用「设计参考库」，参考苹果的风格帮我做个网页",
+   "detail": "当你指定 awesome-design-md、点名参考库里的品牌风格，或要从库里选设计方向时用。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "baoyu-cover-image",
+   "cn": "文章封面",
+   "cat": "设计创作",
+   "desc": "从类型、配色、绘制方式、文字和氛围五个维度生成文章封面，组合 11 套配色与 7 种绘制风格。",
+   "points": [
+    "11 套配色 × 7 种画风组合",
+    "支持电影宽幅 / 16:9 / 方图",
+    "五维度定封面气质"
+   ],
+   "prompt": "用「文章封面」，帮我做张封面，主题是 AI 副业",
+   "detail": "发文章前做封面用：先定类型、配色、画风、文字和氛围，再生成。自装 Skill。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "baoyu-infographic",
+   "cn": "信息图",
+   "cat": "设计创作",
+   "desc": "将文章、知识点、流程或比较内容制作成信息图、图解海报和可分享的视觉摘要。",
+   "points": [
+    "长文提炼成一张图",
+    "流程和对比可视化",
+    "适合分享传播"
+   ],
+   "prompt": "用「信息图」，把这篇文章做成信息图",
+   "detail": "把内容做成一眼看懂的图解海报；精确科学图表和普通表格不走这个。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "baoyu-xhs-images",
+   "cn": "小红书信息卡片",
+   "cat": "设计创作",
+   "desc": "把内容拆成 1–10 张卡通风格信息卡片，12 种视觉风格、8 种布局、3 套配色，适合小红书和微信图文。",
+   "points": [
+    "内容拆成成套卡片",
+    "12 风格 / 8 布局 / 3 配色",
+    "小红书、微信图文适配"
+   ],
+   "prompt": "用「小红书信息卡片」，把这段内容拆成卡片",
+   "detail": "做小红书种草图和微信图文卡片的主力，自装 Skill。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "cn-civil-code",
+   "cn": "民法典分析",
+   "cat": "专业服务",
+   "desc": "依据《民法典》及可追溯来源结构化分析民事问题，把事实对应到法条，并指出缺失信息和例外。",
+   "points": [
+    "事实对应到具体法条",
+    "标出缺失信息与例外",
+    "来源可追溯"
+   ],
+   "prompt": "用「民法典分析」，帮我分析这个合同纠纷",
+   "detail": "处理合同、物权、人格权、婚姻家庭、继承、侵权等民事问题；是分析工具，不能替代律师。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "copywriting",
+   "cn": "营销文案",
+   "cat": "文档办公",
+   "desc": "撰写、改写或优化官网、服务介绍、落地页、定价页及产品营销文案，梳理价值主张、标题和行动引导。",
+   "points": [
+    "梳理价值主张",
+    "写标题与行动引导",
+    "改写优化现有文案"
+   ],
+   "prompt": "用「营销文案」，帮我写官网落地页文案",
+   "detail": "只用于明确的营销文案需求；普通随笔、事实总结和按钮报错文案不走这个流程。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "github-repo-brief",
+   "cn": "GitHub 仓库速查",
+   "cat": "专业服务",
+   "desc": "点名并给出公开仓库链接时，用已连接的 GitHub 连接器实读仓库元数据，输出五项速查表。",
+   "points": [
+    "输出仓库/用途/默认分支/许可证/来源五项表",
+    "许可证取 SPDX，缺失标待确认",
+    "只读公开仓库，不碰私有库"
+   ],
+   "prompt": "用「GitHub 仓库速查」，看一下这个仓库链接 [链接]",
+   "detail": "必须点名「GitHub 仓库速查」并给公开链接才触发；连接器读不到就报错停下，不从别处补数据。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "guizang-ppt-skill",
+   "cn": "网页 PPT",
+   "cat": "设计创作",
+   "desc": "制作单文件横向翻页网页 PPT，支持电子杂志风或瑞士风及演讲者模式。",
+   "points": [
+    "单文件横向翻页",
+    "电子杂志 / 瑞士两种风格",
+    "带演讲者模式"
+   ],
+   "prompt": "用「网页 PPT」，把这份内容做成横向翻页 PPT",
+   "detail": "做网页版演讲稿用；要原生可编辑的 PowerPoint 文件则用系统自带的「文档处理」。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "impeccable",
+   "cn": "UI 评审与迭代",
+   "cat": "设计创作",
+   "desc": "从参考实现中学习视觉设计判断标准，评审、迭代和打磨界面与产品设计，覆盖新设计、评审、审计、润色与上线前检查。",
+   "points": [
+    "评审视觉层级与布局",
+    "字体、色彩、交互打磨",
+    "上线前检查清单"
+   ],
+   "prompt": "用「UI 评审与迭代」，帮我评审一下这个界面",
+   "detail": "用于明确的 UI 设计、评审和打磨任务；局部修正只按局部范围做，不自动扩成整站重设计。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "khazix-hv-analysis",
+   "cn": "Khazix 横纵分析",
+   "cat": "知识管理",
+   "desc": "横纵分析法深度研究：纵轴把对象从诞生讲到今天，横轴和当下竞品逐一对比，最后交叉给出判断。",
+   "points": [
+    "纵轴梳理发展全史",
+    "横轴逐一对比竞品",
+    "默认交付万字级 PDF + Markdown 源稿"
+   ],
+   "prompt": "用「Khazix 横纵分析」，帮我深度研究 [对象]",
+   "detail": "适合做行业、产品、公司的深度研究，默认产出万字级 PDF 报告和 Markdown 源稿。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "khazix-leader",
+   "cn": "Khazix Leader 目标任务书",
+   "cat": "知识管理",
+   "desc": "把一句话的想法拆成 AI agent 能独立跑完的目标任务书：先调研、再提问、后写书。",
+   "points": [
+    "一句话想法拆成完整任务书",
+    "执行者拿书可独立跑完",
+    "适合让 AI 长时间自主干活"
+   ],
+   "prompt": "用「Khazix Leader 目标任务书」，帮我把 [想法] 拆成 agent 能独立跑完的任务书",
+   "detail": "你自己直接干的活不用它；它是给要交给 agent 长时间自主执行的项目写任务书的。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "muse-video-planning",
+   "cn": "Muse 视频创作",
+   "cat": "视频创作",
+   "desc": "策划、构思、设计视频项目时，用虚拟剧组引擎产出剧本、分镜、美术方向和提示词，再编译成下游视频模型的调用指令；不做渲染。",
+   "points": [
+    "产出剧本与分镜",
+    "定美术方向",
+    "编译成视频模型调用指令"
+   ],
+   "prompt": "用「Muse 视频创作」，帮我策划一个产品广告",
+   "detail": "做视频前期策划的主力：剧本、分镜、美术、提示词一条龙，但不负责实际渲染成片。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "muse-video-prompt-skill",
+   "cn": "Muse 视频提示词",
+   "cat": "视频创作",
+   "desc": "Muse 内置视频提示词实战：六段式提示词模板 → 生成 → 多段拼接 → 抽帧验证的完整闭环，对白默认大陆普通话。",
+   "points": [
+    "六段式提示词模板",
+    "多段生成后拼接成长片",
+    "抽帧验证画面是否达标"
+   ],
+   "prompt": "用「Muse 视频提示词」，帮我写一个 30 秒的视频提示词",
+   "detail": "和「Muse 视频创作」的区别：那个偏策划分镜，这个偏直接写可生成的提示词并验证成片。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "obsidian-bases",
+   "cn": "Obsidian Bases 视图",
+   "cat": "知识管理",
+   "desc": "创建和编辑 Obsidian Bases（.base）数据库视图，支持表格、卡片、筛选、公式和汇总，把笔记组织为可查询的结构化视图。",
+   "points": [
+    "建表格 / 卡片视图",
+    "设筛选、公式与汇总",
+    "笔记变可查询数据库"
+   ],
+   "prompt": "用「Obsidian Bases 视图」，帮我给项目笔记建一个表格视图",
+   "detail": "在 Obsidian 里把一堆笔记变成数据库视图时用。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "obsidian-markdown",
+   "cn": "Obsidian 笔记语法",
+   "cat": "知识管理",
+   "desc": "创建和编辑 Obsidian 风格 Markdown，支持双向链接、嵌入、提示块、属性、标签与文档头部元数据。",
+   "points": [
+    "双向链接与嵌入语法",
+    "提示块与属性",
+    "标签与元数据规范"
+   ],
+   "prompt": "用「Obsidian 笔记语法」，帮我写一篇带双链和提示块的笔记",
+   "detail": "写要在 Obsidian 里用的 .md 文件时用，保证语法在 Obsidian 里正确渲染。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "one-person-pm-delivery",
+   "cn": "一人产品交付",
+   "cat": "文档办公",
+   "desc": "将产品资料整理为操作手册、培训内容、软件著作权说明或功能结构文档。",
+   "points": [
+    "梳理业务流程与受众",
+    "产出操作手册 / 培训材料",
+    "产出软著说明与功能结构文档"
+   ],
+   "prompt": "用「一人产品交付」，帮我把这份产品资料整理成操作手册",
+   "detail": "适合一人产品经理做正式交付材料；普通问答和局部 UI 修改不走这个。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "prd",
+   "cn": "产品需求文档",
+   "cat": "文档办公",
+   "desc": "将想法、会议纪要、产品资料或现有功能整理为可供设计、开发和验收使用的 PRD，或更新已有需求文档。",
+   "points": [
+    "想法整理成完整 PRD",
+    "功能规格可验收",
+    "更新已有需求文档"
+   ],
+   "prompt": "用「产品需求文档」，帮我把这个想法整理成 PRD",
+   "detail": "用于明确的需求梳理和 PRD 交付；单纯工具咨询和界面小修不转入完整 PRD 流程。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "product-update-draft",
+   "cn": "产品更新草稿",
+   "cat": "文档办公",
+   "desc": "点名时根据本次提供的素材，为内部同事生成精简 Markdown 产品更新草稿，保留状态、条件和准确数字，缺失细节标「待确认」。",
+   "points": [
+    "生成精简内部更新草稿",
+    "计划中不写成已上线",
+    "结尾标注「状态：内部草稿」"
+   ],
+   "prompt": "用「产品更新草稿」，根据这些素材帮我写一份内部更新草稿",
+   "detail": "必须点名「产品更新草稿」才触发，只根据你本次给的素材写，不编造细节。",
+   "source": "custom",
+   "kind": "skill"
+  },
+  {
+   "id": "video-studio",
+   "cn": "短视频工作室",
+   "cat": "视频创作",
+   "desc": "9:16 短视频全流程，按现有工具选最优路线一站式做完并自检。",
+   "points": [
+    "Blender 3D 与 AI 视频模型多路线",
+    "Remotion 代码动画与 FFmpeg 后期",
+    "TTS 配音与字幕一站式完成"
+   ],
+   "prompt": "用「短视频工作室」，帮我做一条 9:16 的短视频……",
+   "detail": "做短视频的总入口：按内容在 Blender、AI 视频模型、Remotion 等路线里选最合适的，从生成到配音、字幕一次做完并自检。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "video-shotcraft",
+   "cn": "产品电影感视频",
+   "cat": "视频创作",
+   "desc": "用真实页面、镜头卡与 Ink Press 模板做产品电影感宣传片，含 124 张镜头配方卡。",
+   "points": [
+    "124 张镜头配方卡选镜头",
+    "Ink Press 模板做电影感画面",
+    "动态样片与音效对齐"
+   ],
+   "prompt": "用「产品电影感视频」，帮我给这个产品做一条宣传片",
+   "detail": "做产品宣传片用：基于真实产品页面和镜头配方卡设计镜头，质感偏电影感，适合产品片和品牌片。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "stickman-video-director",
+   "cn": "火柴人视频导演",
+   "cat": "视频创作",
+   "desc": "11 种风格的火柴人动画视频，从剧本到成片。",
+   "points": [
+    "11 种火柴人风格可选",
+    "适合讲故事与解说类内容",
+    "导演模式分镜 / 自动模式成片"
+   ],
+   "prompt": "用「火柴人视频导演」，帮我做一段火柴人动画",
+   "detail": "做火柴人动画专用：可以先分镜再成片（导演模式），也可以一句话自动生成成片。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "kinetic-reel",
+   "cn": "动态文字短视频",
+   "cat": "视频创作",
+   "desc": "用代码做动态排版短视频（MP4）：粗黑字体、HUD 微字、卡点配乐。",
+   "points": [
+    "代码生成动态排版画面",
+    "粗黑字体与 HUD 微字风格",
+    "卡点配乐，输出 MP4"
+   ],
+   "prompt": "用「动态文字短视频」，帮我做一条动态排版 Reel",
+   "detail": "适合作品集 Reel 和产品宣传：文字排版动起来、节奏卡点，画面偏海报感。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "motion-design",
+   "cn": "动态设计原理",
+   "cat": "视频创作",
+   "desc": "动态设计 12 项迪士尼原则，映射到 Remotion、Blender 与 HyperFrames。",
+   "points": [
+    "12 项迪士尼动画原则",
+    "时间与缓动调校",
+    "编排与质检方法"
+   ],
+   "prompt": "用「动态设计原理」，帮我看看这段动画的时间和缓动",
+   "detail": "动画手感不对时用它诊断：按经典动画原则看时间、缓动和编排，给出能落地的调整办法。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "painted-animation",
+   "cn": "水彩动画",
+   "cat": "视频创作",
+   "desc": "水彩与墨水手绘风卡通动画视频，p5.js 逐帧渲染。",
+   "points": [
+    "水彩与墨水手绘风格",
+    "音乐歌词同步",
+    "p5.js 逐帧渲染"
+   ],
+   "prompt": "用「水彩动画」，帮我做一段水彩风卡通短片",
+   "detail": "手绘质感的卡通短片：水彩和墨水风格逐帧渲染，适合抒情、歌词类内容。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "blender-claymation",
+   "cn": "Blender 黏土动画",
+   "cat": "视频创作",
+   "desc": "一句话创意变 Blender 黏土定格动画，12fps 逐格拍摄、Cycles 渲染。",
+   "points": [
+    "迷你黏土场景与木偶",
+    "12fps 定格动画质感",
+    "Cycles 渲染成片"
+   ],
+   "prompt": "用「Blender 黏土动画」，帮我做一段黏土定格动画",
+   "detail": "一句话创意就能开工：在 Blender 里搭黏土场景和木偶，按定格动画的逐格方式渲染成片。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "ffmpeg-skill",
+   "cn": "FFmpeg 视频剪辑",
+   "cat": "视频创作",
+   "desc": "本地 FFmpeg 视频编辑：42 个工具做探测、剪切、适配、字幕、响度与交付检查。",
+   "points": [
+    "42 个本地工具，全程不用云端",
+    "剪切、适配与字幕 / 卡拉 OK",
+    "响度处理与交付检查"
+   ],
+   "prompt": "用「FFmpeg 视频剪辑」，帮我把这段视频剪成竖屏加字幕",
+   "detail": "本地剪辑工具箱：探测、剪切、转比例、加字幕、调响度都在本机完成，出片前还会做交付检查，不用 API Key。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "muse-video-editor",
+   "cn": "竖屏视频剪辑",
+   "cat": "视频创作",
+   "desc": "用 ffmpeg 把源视频剪成 9:16 竖屏成片并烧录字幕。",
+   "points": [
+    "源视频剪成 9:16 竖屏",
+    "字幕直接烧录进画面",
+    "输出可直接发的竖屏成片"
+   ],
+   "prompt": "用「竖屏视频剪辑」，帮我把这段视频剪成 9:16 加字幕",
+   "detail": "横屏转竖屏发布时用：剪切、烧字幕，输出可直接发 Shorts / Reels / TikTok 的 H.264 成片文件。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "muse-video-prompts",
+   "cn": "Muse 视频提示词库",
+   "cat": "视频创作",
+   "desc": "205 条 Muse Video 提示词合集，按主题查原文，每条注明作者与原帖链接。",
+   "points": [
+    "205 条提示词按主题速查",
+    "每条注明作者与原帖链接",
+    "只查原文，不编造新提示词"
+   ],
+   "prompt": "用「Muse 视频提示词库」，帮我找一条男友视角的提示词",
+   "detail": "找视频提示词灵感时查这个库：都是收集来的原文、出处清楚，拿来改一改就能用。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "image",
+   "cn": "图片生成编辑",
+   "cat": "设计创作",
+   "desc": "为营销做图：博客主图、社交图、产品样机、头像横幅等。",
+   "points": [
+    "营销配图与产品主图",
+    "产品样机与品牌素材",
+    "社交图、头像横幅都能做"
+   ],
+   "prompt": "用「图片生成编辑」，帮我做一张产品主图",
+   "detail": "做营销图时用：主图、社交配图、产品样机等按用途生成和编辑。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "muse-skills-300",
+   "cn": "Muse 技能 300 条",
+   "cat": "知识管理",
+   "desc": "300 条中文 Muse 技能速查，每条一句话痛点加三步做法。",
+   "points": [
+    "300 条技能按类别速查",
+    "每条一句话痛点加三步做法",
+    "覆盖生活、效率、赚钱、创作等类别"
+   ],
+   "prompt": "用「Muse 技能 300 条」，帮我查一下怎么用 Muse 做……",
+   "detail": "想知道 Muse 还能干什么时翻它：中文速查合集，按类别找用法。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "awesome-muse-connectors",
+   "cn": "Muse 连接器技能目录",
+   "cat": "开发协作",
+   "desc": "150 个社区连接器技能目录，查某个服务能不能接、怎么接。",
+   "points": [
+    "150 个社区连接器目录",
+    "查接入方式与鉴权要求",
+    "社区作品，未经 Meta 验证"
+   ],
+   "prompt": "用「Muse 连接器技能目录」，帮我查一下 Notion 能不能接",
+   "detail": "想接新服务前先查这个目录看有没有现成方案；是社区作品，用前先读它的鉴权与使用说明。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "batch-video-generator",
+   "cn": "批量视频生成",
+   "cat": "视频创作",
+   "desc": "批量视频生成：一句话故事自动拆成多个 10 秒镜头，风格三项锁定，尾帧接续，多版本抽卡打分选片，拼接成片。默认 16:9 横屏，每镜默认抽 2 条，2 镜以内自动提到 3 条，单轮上限 6 条。",
+   "points": [
+    "一句话故事自动拆成多个 10 秒镜头",
+    "风格三项锁定，尾帧接续",
+    "多版本抽卡打分选片，拼接成片"
+   ],
+   "prompt": "用批量视频生成，帮我做一段……",
+   "detail": "适合一次做多镜头短片：一句话故事自动拆成多个 10 秒镜头，风格三项锁定、尾帧接续，多版本抽卡打分后选片拼接成片。默认 16:9 横屏，每镜默认抽 2 条，2 镜以内自动提到 3 条，单轮上限 6 条。自装 Skill。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "mxai",
+   "cn": "MXAI 创作助手",
+   "cat": "视频创作",
+   "desc": "mxai 创作助手，聚合多种 AI 图片和视频生成模型，以及 MJ（MidJourney）绘画",
+   "points": [
+    "聚合多种 AI 图片和视频生成模型",
+    "支持 MJ（MidJourney）绘画",
+    "有参考图时先上传，请求带 model 参数"
+   ],
+   "prompt": "用 mxai 生成一张图片：[画面描述]，模型用 GPT Image 2.5 Sunburst，比例 16:9；有参考图时先上传，生成请求里带上 model 参数。",
+   "detail": "自装 Skill：聚合多种 AI 图片和视频生成模型及 MJ 绘画；生成图片时指定模型与比例，有参考图时先上传并在请求里带上 model 参数。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "client_video_first_frame_lock",
+   "cn": "客户视频首帧锁定检查",
+   "cat": "视频创作",
+   "desc": "生成视频前，先按锁定文件逐项核对客户视频镜头的首帧（主体、取景、徽标、环境、文字），全部通过并经确认后才生成视频",
+   "points": [
+    "按锁定文件逐项核对首帧",
+    "核对主体、取景、徽标、环境、文字",
+    "全部通过并经确认后才生成视频"
+   ],
+   "prompt": "按锁定文件逐项检查这张首帧：主体、取景、徽标、环境、交通规则和文字，列出每项通过/不通过，全部通过并经我确认后再生成视频。",
+   "detail": "自装 Skill：生成视频前的把关步骤，按锁定文件逐项检查首帧的主体、取景、徽标、环境、交通规则和文字，列出每项通过/不通过，全部通过并经确认后才生成视频。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  },
+  {
+   "id": "exact_logo_video_composite",
+   "cn": "原版 Logo 视频合成",
+   "cat": "视频创作",
+   "desc": "原版透明 logo 合成：生成无 logo 干净底片，再用 ffmpeg 把原版透明 logo 叠加上去，保证 logo 像素级准确",
+   "points": [
+    "先生成无 logo 的干净底片",
+    "用 ffmpeg 叠加原版透明 logo",
+    "保证 logo 像素级准确，不让模型自己画"
+   ],
+   "prompt": "用原版透明 logo 合成这条视频，不要让模型自己画 logo",
+   "detail": "自装 Skill：做带品牌 logo 的视频时用，先生成无 logo 的干净底片，再用 ffmpeg 把原版透明 logo 叠加上去，保证 logo 像素级准确。",
+   "source": "custom",
+   "kind": "skill",
+   "isNew": true
+  }
+ ],
+ "plugins": [
+  {
+   "id": "figma",
+   "name": "Figma",
+   "cn": "Figma 设计协作",
+   "type": "设计类",
+   "desc": "查看和编辑 Figma 设计稿与 FigJam 白板：组件、变量、素材、设计转代码都能处理。",
+   "points": [
+    "读取设计稿、截图和变量定义",
+    "编辑画布、生成图和流程图",
+    "下载素材、做 Code Connect 映射"
+   ],
+   "account": "张从趁（zhangcongchen 团队 · Full 席位）",
+   "status": "已连接",
+   "how": "不用提示词，直接说需求就行，比如：帮我看一下这个 Figma 链接的设计，或把这个界面改一下。",
+   "detail": "2026-12-08 实查为已连接。适合 UI 设计协作：查设计、改稿、导出素材、把设计转成代码说明。写操作每次会走确认。",
+   "kind": "plugin",
+   "source": "plugin",
+   "cat": "设计类"
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "cn": "Canva 设计",
+   "type": "设计类",
+   "desc": "创建和编辑 Canva 设计：社媒图、演示、海报、传单，生成图片、去背景、改尺寸和导出。",
+   "points": [
+    "新建社媒图 / 海报 / 演示等设计",
+    "AI 生成图片与去背景",
+    "用品牌模板、改尺寸并导出"
+   ],
+   "account": "已授权的 Canva 账号",
+   "status": "已连接",
+   "how": "不用提示词，直接说需求就行，比如：帮我在 Canva 做一张小红书封面图。",
+   "detail": "2026-12-08 实查为已连接。部分功能需要 Canva Pro / 企业版或 AI 额度；新建的设计会给你 Canva 链接方便继续编辑。",
+   "kind": "plugin",
+   "source": "plugin",
+   "cat": "设计类"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "cn": "GitHub 代码协作",
+   "type": "开发协作",
+   "desc": "搜索和操作你的 GitHub 仓库、文件、Issue 和 PR，通过 GitHub 官方服务连接。",
+   "points": [
+    "查仓库、文件、提交记录",
+    "管理 Issue 和 Pull Request",
+    "搜索代码和仓库"
+   ],
+   "account": "zhangcongchen",
+   "status": "已连接",
+   "how": "不用提示词，直接说需求就行，比如：帮我看一下 zhangcongchen.github.io 这个仓库最近的提交。",
+   "detail": "2026-12-08 实查为已连接，账号 zhangcongchen，已验证可访问仓库 zhangcongchen/zhangcongchen.github.io（个人作品集与简历站）。能读的仓库范围由你在 GitHub 里给 Muse App 选的仓库决定。",
+   "kind": "plugin",
+   "source": "plugin",
+   "cat": "开发协作"
+  }
+ ]
+}
+</script>
+<script>
+var DATA = JSON.parse(document.getElementById('catalog-data').textContent);
+var state = { tab:'skill', source:'all', cat:'all', q:'' };
+
+var SKILL_CATS = ['视频创作','视频媒体','设计创作','文档办公','知识管理','商业运营','生活服务','健康','专业服务','工具系统','开发协作'];
+var PLUGIN_TYPES = ['设计类','开发协作'];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function sourceLabel(s){return s==='custom'?'自己装的':(s==='system'?'系统自带':'插件');}
+
+function renderStats(){
+  var sys=DATA.skills.filter(function(s){return s.source==='system';}).length;
+  var cus=DATA.skills.filter(function(s){return s.source==='custom';}).length;
+  document.getElementById('stats').innerHTML =
+    '<div class="stat hot"><b>'+DATA.skills.length+'</b><span>Skill 总数</span></div>'+
+    '<div class="stat"><b>'+sys+'</b><span>系统自带</span></div>'+
+    '<div class="stat"><b>'+cus+'</b><span>自己装的</span></div>'+
+    '<div class="stat"><b>'+DATA.plugins.length+'</b><span>已连接插件</span></div>'+
+    '<div class="stat"><b>'+esc(DATA.updated)+'</b><span>数据快照日期</span></div>';
+  document.getElementById('tabSkillCount').textContent = '· '+DATA.skills.length+' 个';
+  document.getElementById('tabPluginCount').textContent = '· '+DATA.plugins.length+' 个';
+}
+
+function renderSub(){
+  var el=document.getElementById('subrow'); var h='';
+  if(state.tab==='skill'){
+    h+='<button class="chip" data-src="all" aria-pressed="'+(state.source==='all')+'">全部来源</button>';
+    h+='<button class="chip" data-src="system" aria-pressed="'+(state.source==='system')+'">系统自带</button>';
+    h+='<button class="chip'+(state.source==='custom'?' custom-on':'')+'" data-src="custom" aria-pressed="'+(state.source==='custom')+'">自己装的</button>';
+    h+='<span class="sep"></span>';
+    h+='<button class="chip" data-cat="all" aria-pressed="'+(state.cat==='all')+'">全部用途</button>';
+    SKILL_CATS.forEach(function(c){
+      var n=DATA.skills.filter(function(s){return s.cat===c && (state.source==='all'||s.source===state.source);}).length;
+      if(n>0) h+='<button class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(c)+' '+n+'</button>';
+    });
+  } else {
+    h+='<button class="chip" data-cat="all" aria-pressed="'+(state.cat==='all')+'">全部类型</button>';
+    PLUGIN_TYPES.forEach(function(c){
+      h+='<button class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(c)+'</button>';
+    });
+  }
+  el.innerHTML=h;
+  el.querySelectorAll('[data-src]').forEach(function(b){b.addEventListener('click',function(){state.source=b.getAttribute('data-src'); state.cat='all'; render();});});
+  el.querySelectorAll('[data-cat]').forEach(function(b){b.addEventListener('click',function(){state.cat=b.getAttribute('data-cat'); render();});});
+}
+
+function match(item){
+  if(!state.q) return true;
+  var hay=(item.id+' '+item.cn+' '+item.cat+' '+item.desc+' '+(item.points||[]).join(' ')+' '+(item.prompt||'')+' '+(item.name||'')).toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});
+}
+function filtered(){
+  if(state.tab==='skill'){
+    return DATA.skills.filter(function(s){return (state.source==='all'||s.source===state.source) && (state.cat==='all'||s.cat===state.cat) && match(s);});
+  }
+  return DATA.plugins.filter(function(p){return (state.cat==='all'||p.cat===state.cat) && match(p);});
+}
+
+function cardSkill(s){
+  var badge = '<span class="badges">'+(s.source==='custom' ? '<span class="badge cus">自己装的</span>' : '<span class="badge sys">系统自带</span>')+(s.isNew?'<span class="badge new">新增</span>':'')+'</span>';
+  return '<button type="button" class="card" data-open="'+esc(s.id)+'">'+
+    '<span class="top"><span><h3>'+esc(s.cn)+'</h3><span class="eid">'+esc(s.id)+' · '+esc(s.cat)+'</span></span>'+badge+'</span>'+
+    '<p class="desc">'+esc(s.desc)+'</p>'+
+    '<ul>'+s.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'+
+    '<span class="promptbox"><span class="pt"><span class="plabel">提示词 · 点卡片看详情</span>“'+esc(s.prompt)+'”</span>'+
+    '<span class="copybtn" data-copy="'+esc(s.id)+'">复制</span></span></button>';
+}
+function cardPlugin(p){
+  return '<button type="button" class="card" data-open-plugin="'+esc(p.id)+'">'+
+    '<span class="top"><span><h3>'+esc(p.name)+' · '+esc(p.cn)+'</h3><span class="eid">'+esc(p.type)+' · 账号：'+esc(p.account)+'</span></span><span class="badge ok">'+esc(p.status)+'</span></span>'+
+    '<p class="desc">'+esc(p.desc)+'</p>'+
+    '<ul>'+p.points.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+    '<span class="promptbox"><span class="pt"><span class="plabel">怎么调用 · 不用提示词</span>'+esc(p.how)+'</span></span></button>';
+}
+
+function render(){
+  renderSub();
+  var list=filtered();
+  var el=document.getElementById('results');
+  document.getElementById('countline').innerHTML = state.q
+    ? '搜索 “<b>'+esc(state.q)+'</b>” 在 '+(state.tab==='skill'?'Skill':'插件')+' 里找到 <b>'+list.length+'</b> 个'+(list.length===0?'，也可以切到另一个一级菜单看看，搜索是两个区共用的关键词':'')
+    : '当前显示 <b>'+list.length+'</b> 个'+(state.tab==='skill'?' Skill':' 插件');
+  if(list.length===0){ el.innerHTML='<div class="empty">没找到匹配的。换个关键词试试，比如搜用途（视频、文案、订票）或搜英文名的一部分。</div>'; bindCards(); return; }
+  var h='';
+  if(state.tab==='skill' && state.cat==='all' && !state.q){
+    var order = state.source==='custom' ? ['视频创作','设计创作','文档办公','知识管理','专业服务'] : SKILL_CATS;
+    order.forEach(function(c){
+      var g=list.filter(function(s){return s.cat===c;});
+      if(!g.length) return;
+      h+='<section class="group"><h2>'+esc(c)+' <span>'+g.length+' 个</span></h2><div class="grid">'+g.map(cardSkill).join('')+'</div></section>';
+    });
+    // any leftover cats
+    var covered={}; order.forEach(function(c){covered[c]=1;});
+    list.forEach(function(s){ if(!covered[s.cat]){ covered[s.cat]=1; var g=list.filter(function(x){return x.cat===s.cat;}); h+='<section class="group"><h2>'+esc(s.cat)+' <span>'+g.length+' 个</span></h2><div class="grid">'+g.map(cardSkill).join('')+'</div></section>'; }});
+  } else if(state.tab==='plugin' && state.cat==='all' && !state.q){
+    PLUGIN_TYPES.forEach(function(c){
+      var g=list.filter(function(p){return p.cat===c;});
+      if(!g.length) return;
+      h+='<section class="group"><h2>'+esc(c)+' <span>'+g.length+' 个</span></h2><div class="grid">'+g.map(cardPlugin).join('')+'</div></section>';
+    });
+  } else {
+    h='<div class="grid" style="margin-top:6px">'+list.map(state.tab==='skill'?cardSkill:cardPlugin).join('')+'</div>';
+  }
+  el.innerHTML=h; bindCards();
+}
+
+function bindCards(){
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(e){ e.stopPropagation(); var id=b.getAttribute('data-copy'); var s=DATA.skills.filter(function(x){return x.id===id;})[0]; if(s) copyText(s.prompt,b); });
+  });
+  document.querySelectorAll('[data-open]').forEach(function(c){
+    c.addEventListener('click',function(){ var s=DATA.skills.filter(function(x){return x.id===c.getAttribute('data-open');})[0]; if(s) openSkill(s); });
+  });
+  document.querySelectorAll('[data-open-plugin]').forEach(function(c){
+    c.addEventListener('click',function(){ var p=DATA.plugins.filter(function(x){return x.id===c.getAttribute('data-open-plugin');})[0]; if(p) openPlugin(p); });
+  });
+}
+function copyText(t,btn){
+  function done(){ showToast(); if(btn){var o=btn.textContent; btn.textContent='已复制'; btn.classList.add('copied'); setTimeout(function(){btn.textContent=o;btn.classList.remove('copied');},1600);} }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){fallback();}); } else fallback();
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+}
+function showToast(){ var t=document.getElementById('toast'); t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},1800); }
+
+var dlg=document.getElementById('dlg');
+function openSkill(s){
+  document.getElementById('dlgBody').innerHTML =
+    '<button class="close" type="button" id="dlgClose" aria-label="关闭">×</button>'+
+    '<h3>'+esc(s.cn)+'</h3><span class="eid">'+esc(s.id)+'</span>'+
+    '<div class="meta"><span class="badge '+(s.source==='custom'?'cus':'sys')+'">'+sourceLabel(s.source)+'</span>'+(s.isNew?'<span class="badge new">新增</span>':'')+'<span class="badge plg">'+esc(s.cat)+'</span></div>'+
+    '<p class="ddesc">'+esc(s.desc)+'</p>'+
+    '<h4>能实现的功能范围</h4><ul>'+s.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'+
+    '<h4>完整说明</h4><p>'+esc(s.detail)+'</p>'+
+    '<h4>示例提示词（复制后回聊天发送）</h4>'+
+    '<div class="promptbox"><span class="pt">“'+esc(s.prompt)+'”</span><button class="copybtn" type="button" id="dlgCopy">复制</button></div>';
+  dlg.showModal();
+  document.getElementById('dlgClose').addEventListener('click',function(){dlg.close();});
+  document.getElementById('dlgCopy').addEventListener('click',function(){copyText(s.prompt,this);});
+}
+function openPlugin(p){
+  document.getElementById('dlgBody').innerHTML =
+    '<button class="close" type="button" id="dlgClose" aria-label="关闭">×</button>'+
+    '<h3>'+esc(p.name)+' · '+esc(p.cn)+'</h3><span class="eid">'+esc(p.type)+'</span>'+
+    '<div class="meta"><span class="badge ok">'+esc(p.status)+'</span><span class="badge plg">账号：'+esc(p.account)+'</span></div>'+
+    '<p class="ddesc">'+esc(p.desc)+'</p>'+
+    '<h4>能实现的功能范围</h4><ul>'+p.points.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+    '<h4>说明</h4><p>'+esc(p.detail)+'</p>'+
+    '<h4>怎么调用</h4><p>'+esc(p.how)+'</p>';
+  dlg.showModal();
+  document.getElementById('dlgClose').addEventListener('click',function(){dlg.close();});
+}
+dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+
+document.getElementById('tab-skill').addEventListener('click',function(){state.tab='skill'; state.cat='all'; syncTabs(); render();});
+document.getElementById('tab-plugin').addEventListener('click',function(){state.tab='plugin'; state.cat='all'; syncTabs(); render();});
+function syncTabs(){
+  document.getElementById('tab-skill').setAttribute('aria-selected', state.tab==='skill');
+  document.getElementById('tab-plugin').setAttribute('aria-selected', state.tab==='plugin');
+}
+var qEl=document.getElementById('q');
+qEl.addEventListener('input',function(){ state.q=qEl.value.trim(); render(); });
+document.getElementById('clearBtn').addEventListener('click',function(){ qEl.value=''; state.q=''; render(); qEl.focus(); });
+
+renderStats(); render();
+</script>
+</body>
+</html>
